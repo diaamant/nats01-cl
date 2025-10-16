@@ -1,0 +1,39 @@
+Вот минимальные реализации NATS-клиентов на **Rust** и **Python**, которые используют твои структуры сообщений для обмена через NATS в режиме Request/Reply.
+
+---
+sudo apt install lldb python3-lldb llvm-dev
+
+export PYTHONPATH="$(llvm-config --libdir)/python3.13/site-packages"
+
+-----------------------------------
+
+## 🦀 Rust: NATS-сервис (исполнитель)
+
+### 📦 `Cargo.toml`
+
+```toml
+[package]
+name = "nats_rec_service"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+async-nats = "0.33"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+futures = "0.3"
+```
+
+cargo new nats01-cl
+cd nats01-cl
+
+cargo build
+cargo build --release
+cargo run
+
+cargo fmt         # Автоформатирование
+cargo clippy      # Анализ кода
+cargo check       # Быстрая проверка без сборки
+
+
