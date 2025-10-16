@@ -1,9 +1,9 @@
 //! Command message structures for receiving control commands
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 /// Type of command to execute
-#[derive(Debug, Deserialize, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Serialize, Deserialize, Clone, Copy, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum CommandType {
     /// Start recording
@@ -15,7 +15,7 @@ pub enum CommandType {
 }
 
 /// Payload containing command parameters
-#[derive(Debug, Deserialize, Clone)]
+#[derive(Debug, Serialize, Deserialize, Clone)]
 #[allow(dead_code)]
 pub struct CommandPayload {
     /// Segment time in seconds
@@ -31,7 +31,7 @@ pub struct CommandPayload {
 }
 
 /// Main command message structure
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Serialize, Deserialize)]
 #[allow(dead_code)]
 pub struct CommandMessage {
     /// Unique task identifier

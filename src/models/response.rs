@@ -1,9 +1,9 @@
 //! Response message structures for sending command results
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 /// Status of the message processing
-#[derive(Debug, Serialize, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Serialize, Deserialize, Clone, Copy, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 #[allow(dead_code)]
 pub enum MsgStatus {
@@ -14,7 +14,7 @@ pub enum MsgStatus {
 }
 
 /// Application status
-#[derive(Debug, Serialize, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Serialize, Deserialize, Clone, Copy, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 #[allow(dead_code)]
 pub enum AppStatus {
@@ -27,7 +27,7 @@ pub enum AppStatus {
 }
 
 /// Response payload containing result data
-#[derive(Debug, Serialize, Clone)]
+#[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct ResponsePayload {
     /// Segment time in seconds
     pub segment_time: Option<f64>,
@@ -40,7 +40,7 @@ pub struct ResponsePayload {
 }
 
 /// Main response message structure
-#[derive(Debug, Serialize)]
+#[derive(Debug, Serialize, Deserialize)]
 pub struct ResponseMessage {
     /// Task identifier from the command
     pub task_id: String,
@@ -154,16 +154,31 @@ mod tests {
     #[test]
     fn test_msg_status_variants() {
         // Test all enum variants can be serialized
-        assert_eq!(serde_json::to_string(&MsgStatus::Success).unwrap(), "\"success\"");
-        assert_eq!(serde_json::to_string(&MsgStatus::Error).unwrap(), "\"error\"");
+        assert_eq!(
+            serde_json::to_string(&MsgStatus::Success).unwrap(),
+            "\"success\""
+        );
+        assert_eq!(
+            serde_json::to_string(&MsgStatus::Error).unwrap(),
+            "\"error\""
+        );
     }
 
     #[test]
     fn test_app_status_variants() {
         // Test all enum variants can be serialized
-        assert_eq!(serde_json::to_string(&AppStatus::Started).unwrap(), "\"started\"");
-        assert_eq!(serde_json::to_string(&AppStatus::Stopped).unwrap(), "\"stopped\"");
-        assert_eq!(serde_json::to_string(&AppStatus::Error).unwrap(), "\"error\"");
+        assert_eq!(
+            serde_json::to_string(&AppStatus::Started).unwrap(),
+            "\"started\""
+        );
+        assert_eq!(
+            serde_json::to_string(&AppStatus::Stopped).unwrap(),
+            "\"stopped\""
+        );
+        assert_eq!(
+            serde_json::to_string(&AppStatus::Error).unwrap(),
+            "\"error\""
+        );
     }
 
     #[test]
